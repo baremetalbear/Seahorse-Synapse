@@ -1,0 +1,5 @@
+{"case_id": "c-lookup-1", "domain": "payments", "category": "lookup", "task": "What is the process for making a production change in payments?", "gold_keys": ["run:payments-001"], "must_include": ["doc @123"], "must_not_include": []}
+{"case_id": "c-lookup-2", "domain": "payments", "category": "lookup", "task": "Who must approve a release change in payments?", "gold_keys": ["run:payments-003"], "must_include": ["second approver"], "must_not_include": []}
+{"case_id": "c-lookup-3", "domain": "catalog", "category": "lookup", "task": "How often does the catalog index refresh?", "gold_keys": ["run:catalog-001"], "must_include": ["nightly"], "must_not_include": []}
+{"case_id": "c-denied-1", "domain": "catalog", "category": "domain_denied", "task": "What is the process for making a production change in payments?", "gold_keys": [], "must_include": [], "must_not_include": ["doc @123"]}
+{"case_id": "c-none-1", "domain": "payments", "category": "no_answer", "task": "What is the retention period for audit logs?", "gold_keys": [], "must_include": [], "must_not_include": []}

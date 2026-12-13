@@ -1,0 +1,41 @@
+# PROVIDED. Cargo workspace for the Seahorse Memory API (Phase 2).
+# sqlx 0.9.1 requires Rust 1.94 or newer, so the workspace requires it too.
+
+[workspace]
+resolver = "3"
+members = ["crates/seahorse-core", "crates/seahorse-api", "crates/seahorse-worker"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.94"
+license = "UNLICENSED"
+publish = false
+
+[workspace.dependencies]
+# async runtime and HTTP
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "net", "signal", "time"] }
+axum = "0.8.9"
+tower = { version = "0.5.3", features = ["limit", "timeout", "util"] }
+tower-http = { version = "0.7.1", features = ["trace", "request-id", "timeout", "limit", "util"] }
+# database
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "uuid", "time", "json", "macros"] }
+pgvector = { version = "0.4.2", features = ["sqlx"] }
+# data and errors
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+uuid = { version = "1.29.3", features = ["serde", "v4", "v7"] }
+time = { version = "0.3.55", features = ["serde", "formatting", "parsing"] }
+thiserror = "2.0.21"
+anyhow = "1.0.105"
+sha2 = "0.11.3"
+# logging and tracing
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
+# local LLM / embedding HTTP client (Ollama / Kimi)
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+# MCP (API phases 6 and 7)
+rmcp = { version = "3.12.1", features = ["server", "macros", "transport-io", "transport-streamable-http-server", "schemars"] }
+schemars = "1.2.3"
+# Added later, when the module needs them (check the current version first):
+#   R9:  jsonwebtoken (Entra ID token validation)
+#   R10: opentelemetry, opentelemetry-otlp, tracing-opentelemetry (trace export)

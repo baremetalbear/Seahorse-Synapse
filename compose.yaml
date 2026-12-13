@@ -1,0 +1,58 @@
+# [M0] compose.yaml — works with `docker compose` and `podman compose`.
+# Purpose: run the database container with settings, data volume and config.
+# Rule: write every section yourself.
+#
+# SECTION 1: the service
+#   NEED:  One PostgreSQL service running the image named in SEAHORSE_IMAGE.
+#   READ:  https://docs.docker.com/compose/ (services, image, env_file)
+#   ASK:   Why read settings from .env instead of writing them here?
+#   DONE:  `make up` starts one container.
+#
+# SECTION 2: ports and the data volume
+#   NEED:  Publish the port from .env, and keep data in a named volume.
+#   READ:  https://hub.docker.com/_/postgres (the PGDATA and volume notes)
+#   ASK:   What happens to data on `make down` with a volume vs without one?
+#          With Podman on SELinux hosts, what does a :Z suffix do on mounts?
+#   DONE:  Data survives `make down` then `make up`.
+#
+# SECTION 3: config and first-start scripts
+#   NEED:  Mount container/conf/seahorse.conf so the server uses it, and mount
+#          container/initdb/ into the folder the image runs on first start.
+#   READ:  https://hub.docker.com/_/postgres (init scripts, custom config)
+#   ASK:   Why does 00_bootstrap.sql run only once? How do you re-run it?
+#   DONE:  SHOW shared_preload_libraries; prints what seahorse.conf sets.
+#
+# SECTION 4: health check
+#   NEED:  A health check so scripts can wait until Postgres accepts traffic.
+#   READ:  https://www.postgresql.org/docs/18/app-pg-isready.html
+#   ASK:   What does pg_isready check, and what does it not check?
+#   DONE:  The container shows healthy within a minute of `make up`.
+#
+# your file starts here
+
+services:
+  db:
+    image: ${SEAHORSE_IMAGE:-seahorse-pg:dev}
+    container_name: seahorse-db
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${PGPORT_HOST:-5433}:5432"
+    volumes:
+      - seahorse_pgdata:/var/lib/postgresql
+      - ./container/conf/seahorse.conf:/etc/postgresql/seahorse.conf:ro
+      - ./container/initdb:/docker-entrypoint-initdb.d:ro
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/seahorse.conf
+      - -c
+      - listen_addresses=*
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  seahorse_pgdata:

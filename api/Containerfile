@@ -1,0 +1,19 @@
+# [R14] Containerfile for the Memory API and worker.
+# Purpose: a small runtime image with only the two binaries. No compiler in the final image,
+#          the same rule as the database image (the Nexus scan).
+# Works with: podman build and docker build (multi-stage).
+#
+# SECTION 1: build stage
+#   NEED:  A Rust build stage at or above the workspace rust-version that builds both binaries in release mode.
+#   READ:  https://docs.docker.com/build/building/multi-stage/
+#          https://hub.docker.com/_/rust (tags)
+#   ASK:   How do you cache dependency builds between code changes?
+#   DONE:  Both binaries exist in the build stage.
+#
+# SECTION 2: runtime stage
+#   NEED:  A minimal base image, a non-root user, and only the two binaries copied in.
+#   READ:  https://docs.docker.com/build/building/multi-stage/ (COPY --from)
+#   ASK:   Which base image does your platform team allow? Does it need CA certificates for TLS to Azure?
+#   DONE:  The container answers GET /healthz, and the same no-build-tools check as scripts/scan_image.sh passes on it.
+#
+# your file starts here

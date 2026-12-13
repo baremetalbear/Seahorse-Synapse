@@ -1,0 +1,32 @@
+# [M0] Containerfile.dev: the quick dev image. Build with `make build-dev`.
+# Purpose: PostgreSQL 18 plus extensions from the PostgreSQL apt repository, so you
+#          can learn from day one. Versions are whatever apt has: M14 replaces this.
+# Works with: podman build and docker build.
+#
+# SECTION 1: base image
+#   NEED:  Start from the official PostgreSQL 18 image, pinned to the minor version
+#          Azure uses for new servers (check the Azure supported-versions page).
+#   READ:  https://hub.docker.com/_/postgres (tags)
+#   ASK:   Why pin the minor version instead of using a bare 18 tag?
+#   DONE:  The image builds and SELECT version() shows that minor.
+#
+# SECTION 2: extensions from apt
+#   NEED:  Install pgvector, Apache AGE, pg_cron and pgAudit for PostgreSQL 18.
+#          The apt package names follow the pattern postgresql-18-<name>.
+#   READ:  https://wiki.postgresql.org/wiki/Apt
+#          https://ftp.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18-age
+#   ASK:   Which apt version of each did you get? Does it match the Azure version?
+#          Write the answer in notes/decisions/.
+#          Why clean the apt lists in the same RUN step?
+#   DONE:  SELECT * FROM pg_available_extensions shows vector, age, pg_cron, pgaudit.
+#
+# your file starts here
+FROM docker.io/library/postgres:18.7
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        postgresql-18-pgvector \
+        postgresql-18-age \
+        postgresql-18-cron \
+        postgresql-18-pgaudit \
+    && rm -rf /var/lib/apt/lists/*

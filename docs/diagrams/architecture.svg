@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="925" viewBox="0 0 1240 925" font-family="Helvetica,Arial,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#343a40"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="48.0" font-size="24" fill="#212529" xml:space="preserve">Seahorse POC: end-to-end architecture</text>
+<text x="40" y="71.0" font-size="13" fill="#868e96" xml:space="preserve">Memory holds what agents learn; the Context Layer holds enterprise truth. Dashed = outside this project or a later phase. Orange border = differs between the POC container and Azure.</text>
+<rect x="40" y="96" width="200" height="84" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="52" y="120.0" font-size="14" fill="#212529" xml:space="preserve">Agent</text>
+<text x="52" y="141.5" font-size="12" fill="#495057" xml:space="preserve">recalls first, grounds in the</text>
+<text x="52" y="156.5" font-size="12" fill="#495057" xml:space="preserve">Context Layer, retains after the</text>
+<text x="52" y="171.5" font-size="12" fill="#495057" xml:space="preserve">engineer confirms</text>
+<rect x="270" y="96" width="200" height="84" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="282" y="120.0" font-size="14" fill="#212529" xml:space="preserve">Gateway</text>
+<text x="282" y="141.5" font-size="12" fill="#495057" xml:space="preserve">outside this project</text>
+<rect x="500" y="96" width="230" height="84" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="512" y="120.0" font-size="14" fill="#212529" xml:space="preserve">Memory API (Rust, axum)</text>
+<text x="512" y="141.5" font-size="12" fill="#495057" xml:space="preserve">HTTP /v1, then MCP tools</text>
+<text x="512" y="156.5" font-size="12" fill="#495057" xml:space="preserve">embeds the question</text>
+<text x="512" y="171.5" font-size="12" fill="#495057" xml:space="preserve">sets seahorse.domains</text>
+<rect x="760" y="96" width="210" height="84" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="772" y="120.0" font-size="14" fill="#212529" xml:space="preserve">Worker (Rust)</text>
+<text x="772" y="141.5" font-size="12" fill="#495057" xml:space="preserve">claims retain jobs</text>
+<text x="772" y="156.5" font-size="12" fill="#495057" xml:space="preserve">gate, hash, embed, write</text>
+<text x="772" y="171.5" font-size="12" fill="#495057" xml:space="preserve">follows the outbox</text>
+<rect x="1000" y="96" width="200" height="84" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="1012" y="120.0" font-size="14" fill="#212529" xml:space="preserve">Approved models</text>
+<text x="1012" y="141.5" font-size="12" fill="#495057" xml:space="preserve">embedding model</text>
+<text x="1012" y="156.5" font-size="12" fill="#495057" xml:space="preserve">extraction LLM (phase 3)</text>
+<text x="1012" y="171.5" font-size="12" fill="#495057" xml:space="preserve">gate judge (phase 3)</text>
+<polyline points="240,138 268,138" fill="none" stroke="#343a40" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<polyline points="470,138 498,138" fill="none" stroke="#343a40" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<polyline points="970,138 998,138" fill="none" stroke="#343a40" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="615,96 615,86 1100,86 1100,94" fill="none" stroke="#343a40" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="40" y="206" width="430" height="74" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="1"/>
+<text x="52" y="230.0" font-size="14" fill="#212529" xml:space="preserve">Context Layer</text>
+<text x="52" y="251.5" font-size="12" fill="#495057" xml:space="preserve">ontology and knowledge graph: the authority</text>
+<text x="52" y="266.5" font-size="12" fill="#495057" xml:space="preserve">memory never overrides it</text>
+<polyline points="140,180 140,204" fill="none" stroke="#343a40" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="148" y="196.0" font-size="12" fill="#495057" xml:space="preserve">grounds</text>
+<rect x="1000" y="206" width="200" height="74" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1012" y="230.0" font-size="14" fill="#212529" xml:space="preserve">Governance | Context Layer</text>
+<text x="1012" y="251.5" font-size="12" fill="#495057" xml:space="preserve">promotion, phase 5</text>
+<text x="1012" y="266.5" font-size="12" fill="#495057" xml:space="preserve">designed later</text>
+<polyline points="615,180 615,318" fill="none" stroke="#343a40" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="623" y="238.0" font-size="12" fill="#495057" xml:space="preserve">SQL, one transaction</text>
+<text x="623" y="253.0" font-size="12" fill="#495057" xml:space="preserve">per request</text>
+<polyline points="865,180 865,318" fill="none" stroke="#343a40" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="873" y="230.0" font-size="12" fill="#495057" xml:space="preserve">SQL: records,</text>
+<text x="873" y="245.0" font-size="12" fill="#495057" xml:space="preserve">outcome, links,</text>
+<text x="873" y="260.0" font-size="12" fill="#495057" xml:space="preserve">outbox</text>
+<polyline points="1100,320 1100,282" fill="none" stroke="#343a40" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<rect x="40" y="320" width="1160" height="540" rx="8" fill="#f8f9fa" stroke="#343a40" stroke-width="2"/>
+<text x="58" y="348.0" font-size="16" fill="#212529" xml:space="preserve">PostgreSQL 18.7: one database, five schemas, row-level security by domain (seahorse.domains)</text>
+<rect x="58" y="366" width="212" height="86" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="70" y="390.0" font-size="14" fill="#212529" xml:space="preserve">memory</text>
+<text x="70" y="411.5" font-size="12" fill="#495057" xml:space="preserve">learnings and episodes</text>
+<text x="70" y="426.5" font-size="12" fill="#495057" xml:space="preserve">outcome log (append-only)</text>
+<rect x="286" y="366" width="212" height="86" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="298" y="390.0" font-size="14" fill="#212529" xml:space="preserve">knowledge</text>
+<text x="298" y="411.5" font-size="12" fill="#495057" xml:space="preserve">entities (with context_id),</text>
+<text x="298" y="426.5" font-size="12" fill="#495057" xml:space="preserve">typed links, AGE graph</text>
+<rect x="514" y="366" width="212" height="86" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="526" y="390.0" font-size="14" fill="#212529" xml:space="preserve">agent_state</text>
+<text x="526" y="411.5" font-size="12" fill="#495057" xml:space="preserve">session working state</text>
+<text x="526" y="426.5" font-size="12" fill="#495057" xml:space="preserve">PG 18 temporal key</text>
+<rect x="742" y="366" width="212" height="86" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="754" y="390.0" font-size="14" fill="#212529" xml:space="preserve">recall_log</text>
+<text x="754" y="411.5" font-size="12" fill="#495057" xml:space="preserve">lookup log and</text>
+<text x="754" y="426.5" font-size="12" fill="#495057" xml:space="preserve">feedback</text>
+<rect x="970" y="366" width="212" height="86" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="982" y="390.0" font-size="14" fill="#212529" xml:space="preserve">ops</text>
+<text x="982" y="411.5" font-size="12" fill="#495057" xml:space="preserve">jobs, outbox, gate results,</text>
+<text x="982" y="426.5" font-size="12" fill="#495057" xml:space="preserve">eval runs, migrations</text>
+<rect x="58" y="472" width="560" height="170" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1"/>
+<text x="70" y="496.0" font-size="14" fill="#212529" xml:space="preserve">memory.record  (one row per version)</text>
+<text x="70" y="517.5" font-size="12" fill="#495057" xml:space="preserve">memory_id uuid DEFAULT uuidv7()  -- shared by all versions</text>
+<text x="70" y="532.5" font-size="12" fill="#495057" xml:space="preserve">kind learning | episode, domain_id, status active | retired | promoted</text>
+<text x="70" y="547.5" font-size="12" fill="#495057" xml:space="preserve">body, content_hash, source_refs[], context_refs[], promoted_ref</text>
+<text x="70" y="562.5" font-size="12" fill="#495057" xml:space="preserve">valid_period, recorded_period  tstzrange</text>
+<text x="70" y="577.5" font-size="12" fill="#495057" xml:space="preserve">labels smallint[], embedding vector(N), embedding_model</text>
+<text x="70" y="592.5" font-size="12" fill="#495057" xml:space="preserve">tsv tsvector GENERATED ... STORED</text>
+<text x="70" y="607.5" font-size="12" fill="#495057" xml:space="preserve">EXCLUDE USING gist (memory_id =, valid &amp;&amp;, recorded &amp;&amp;)</text>
+<text x="70" y="622.5" font-size="12" fill="#495057" xml:space="preserve">confidence: memory.outcome -&gt; view memory.learning_evidence</text>
+<rect x="638" y="472" width="544" height="170" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="650" y="496.0" font-size="14" fill="#212529" xml:space="preserve">Recall: up to four searches fused by rank</text>
+<text x="650" y="517.5" font-size="12" fill="#495057" xml:space="preserve">Semantic    embedding &lt;=&gt; question  (HNSW or DiskANN)</text>
+<text x="650" y="532.5" font-size="12" fill="#495057" xml:space="preserve">Keyword     tsv @@ websearch_to_tsquery(...)</text>
+<text x="650" y="547.5" font-size="12" fill="#495057" xml:space="preserve">Fuzzy name  pg_trgm on entity names  (phase 2)</text>
+<text x="650" y="562.5" font-size="12" fill="#495057" xml:space="preserve">Graph       AGE cypher(), bounded hops  (phase 2)</text>
+<text x="650" y="577.5" font-size="12" fill="#495057" xml:space="preserve">Time        a filter inside every search: current or as-of</text>
+<text x="650" y="592.5" font-size="12" fill="#495057" xml:space="preserve">score(d) = sum over searches of 1 / (60 + rank)</text>
+<text x="58" y="671.0" font-size="15" fill="#212529" xml:space="preserve">Extensions, by deployment</text>
+<rect x="58" y="684" width="560" height="140" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="70" y="708.0" font-size="14" fill="#212529" xml:space="preserve">POC container  (postgres:18.7, multi-stage build)</text>
+<text x="70" y="729.5" font-size="12" fill="#495057" xml:space="preserve">vector 1.0.0  (HNSW, portable baseline)</text>
+<text x="70" y="744.5" font-size="12" fill="#495057" xml:space="preserve">pgvector HNSW (portable baseline)</text>
+<text x="70" y="759.5" font-size="12" fill="#495057" xml:space="preserve">age 1.8.0  (openCypher graph)</text>
+<text x="70" y="774.5" font-size="12" fill="#495057" xml:space="preserve">pg_trgm, btree_gist; btree_gin optional  (ship with PostgreSQL)</text>
+<text x="70" y="789.5" font-size="12" fill="#495057" xml:space="preserve">pgaudit 18.0; pg_cron 1.6.6+ and pg_stat_statements optional</text>
+<text x="70" y="804.5" font-size="12" fill="#495057" xml:space="preserve">no compilers or Rust toolchain in the final image</text>
+<rect x="638" y="684" width="544" height="140" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1"/>
+<text x="650" y="708.0" font-size="14" fill="#212529" xml:space="preserve">Azure flexible server, PostgreSQL 18</text>
+<text x="650" y="729.5" font-size="12" fill="#495057" xml:space="preserve">vector 0.8.7</text>
+<text x="650" y="744.5" font-size="12" fill="#495057" xml:space="preserve">pg_diskann 0.6.6, optional (Azure only)</text>
+<text x="650" y="759.5" font-size="12" fill="#495057" xml:space="preserve">age 1.8.1  (allowlist and shared_preload_libraries)</text>
+<text x="650" y="774.5" font-size="12" fill="#495057" xml:space="preserve">pg_trgm 1.6, btree_gist 1.8, btree_gin 1.3</text>
+<text x="650" y="789.5" font-size="12" fill="#495057" xml:space="preserve">pgaudit 18.0 and pg_cron 1.6 (preload); pg_stat_statements 1.12</text>
+<text x="650" y="804.5" font-size="12" fill="#495057" xml:space="preserve">every extension allowlisted in azure.extensions</text>
+<rect x="638" y="684" width="544" height="140" rx="8" fill="none" stroke="#e8590c" stroke-width="2"/>
+<text x="58" y="849.0" font-size="13" fill="#495057" xml:space="preserve">Same tables and SQL on both. Only the DiskANN index definition, its tuning and server parameters change.</text>
+<text x="40" y="888.0" font-size="12" fill="#495057" xml:space="preserve">Database phases:  0 environment and extensions  |  1 retain and recall (meaning, words), confidence  |  2 fuzzy name, graph, as-of  |  3 extraction  |  4 consolidation (optional)  |  5 promotion (designed later)</text>
+<text x="40" y="908.0" font-size="12" fill="#495057" xml:space="preserve">API phases:  1 shell  |  2 recall  |  3 retain, jobs, outcomes  |  4 auth, tracing, limits  |  5 history  |  6 MCP over stdio  |  7 MCP over Streamable HTTP</text>
+</svg>

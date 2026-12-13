@@ -1,0 +1,19 @@
+.env
+.env.example
+api/target/
+
+# Local AI tutor & personal learning docs (kept locally, not pushed to GitHub)
+CLAUDE.md
+AGENTS.md
+TUTOR_PROMPTS.md
+PROGRESS.md
+docs/05-learning-guide-postgres.md
+docs/06-learning-guide-rust-api.md
+docs/07-learning-path-and-tutor.md
+docs/Seahorse POC*.md
+notes/LEARNING_LOG.md
+notes/MODULE_TEMPLATE.md
+db/migrations_todo/
+codex_review.md
+docs/diagrams/learning-path.png
+docs/diagrams/learning-path.svg

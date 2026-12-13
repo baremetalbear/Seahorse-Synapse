@@ -1,0 +1,8 @@
+{
+  "_comment": "PROVIDED example for R9. Synthetic tokens for local testing only. Copy to a file outside git and point SEAHORSE_DEV_TOKENS_FILE at it.",
+  "tokens": [
+    { "token": "dev-payments-engineer", "caller": "engineer-a", "domains": ["payments"] },
+    { "token": "dev-catalog-engineer", "caller": "engineer-d", "domains": ["catalog"] },
+    { "token": "dev-both", "caller": "engineer-x", "domains": ["payments", "catalog"] }
+  ]
+}

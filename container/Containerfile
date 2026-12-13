@@ -1,0 +1,98 @@
+# [M14] Containerfile: the pinned image (PostgreSQL 18.7 + pgvector 1.0.0 + AGE 1.8.0 + pg_cron + pgAudit).
+# Purpose: build each extension from a pinned release in a build stage, then copy only
+#          the built files into a clean runtime image. No compilers in the final image.
+#          (pgvectorscale is dropped — it is in maintenance mode upstream and absent on Azure.)
+# Works with: podman build and docker build (multi-stage).
+#
+# SECTION 1: build stage base
+#   NEED:  A build stage from postgres:18.7 plus the packages needed to compile C extensions.
+#   READ:  https://docs.docker.com/build/building/multi-stage/
+#   ASK:   Which package provides pg_config and the server headers?
+#   DONE:  pg_config --version prints PostgreSQL 18.7 inside the build stage.
+#
+# SECTION 2: pgvector, pinned to latest (v1.0.0)
+#   NEED:  Build pgvector v1.0.0 (latest upstream release; iterative HNSW scans enabled by default).
+#          Note in notes/decisions/ if Azure Flexible Server still lists 0.8.7 when you deploy.
+#   READ:  https://github.com/pgvector/pgvector#installation
+#   ASK:   Which files does make install put where? You must copy exactly those.
+#   DONE:  extversion for vector is 1.0.0.
+#
+# SECTION 3: Apache AGE, pinned (PG18/v1.8.0-rc0 or latest stable PG18 tag)
+#   NEED:  Build Apache AGE 1.8.0 for PostgreSQL 18.
+#   READ:  https://age.apache.org/  and  https://github.com/apache/age/releases
+#   ASK:   Which build dependencies does AGE need that pgvector doesn't?
+#   DONE:  CREATE EXTENSION age works in the runtime image.
+#
+# SECTION 4: pg_cron and pgAudit, pinned
+#   NEED:  Build pg_cron 1.6.6+ and pgAudit 18.0 for PostgreSQL 18.
+#   READ:  https://github.com/citusdata/pg_cron/releases
+#          https://github.com/pgaudit/pgaudit/releases
+#   ASK:   What is the first pg_cron release with PostgreSQL 18 support?
+#   DONE:  Both extensions install, with preload set.
+#
+# SECTION 5: runtime stage
+#   NEED:  A clean postgres:18.7 image with only the built extension files copied in.
+#   READ:  https://docs.docker.com/build/building/multi-stage/ (COPY --from)
+#   ASK:   How do you prove there is no compiler in the final image?
+#   DONE:  scripts/scan_image.sh passes.
+#
+# your file starts here
+
+# ============================================================
+# Stage 1: Builder (compilers & headers stay here; never shipped)
+# ============================================================
+FROM docker.io/library/postgres:18.7 AS builder
+
+ARG PGVECTOR_TAG=v1.0.0
+ARG AGE_TAG=PG18/v1.8.0-rc0
+ARG PG_CRON_TAG=v1.6.8
+ARG PGAUDIT_TAG=18.1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        git \
+        postgresql-server-dev-18 \
+        flex \
+        bison \
+        libkrb5-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /tmp/build
+
+# 1. pgvector (pinned v1.0.0)
+RUN git clone --depth 1 --branch "${PGVECTOR_TAG}" https://github.com/pgvector/pgvector.git \
+    && make -C pgvector OPTFLAGS="" \
+    && make -C pgvector install
+
+# 2. Apache AGE (pinned PG18/v1.8.0-rc0; requires flex & bison)
+RUN git clone --depth 1 --branch "${AGE_TAG}" https://github.com/apache/age.git \
+    && make -C age \
+    && make -C age install
+
+# 3. pg_cron (pinned v1.6.8)
+RUN git clone --depth 1 --branch "${PG_CRON_TAG}" https://github.com/citusdata/pg_cron.git \
+    && make -C pg_cron \
+    && make -C pg_cron install
+
+# 4. pgAudit (pinned 18.1; requires libkrb5-dev)
+RUN git clone --depth 1 --branch "${PGAUDIT_TAG}" https://github.com/pgaudit/pgaudit.git \
+    && make -C pgaudit USE_PGXS=1 \
+    && make -C pgaudit USE_PGXS=1 install
+
+# ============================================================
+# Stage 2: Minimal Runtime Image (zero compilers, Nexus-ready)
+# ============================================================
+FROM docker.io/library/postgres:18.7
+
+# Copy ONLY the compiled .so libraries and extension control/SQL files from builder.
+COPY --from=builder /usr/lib/postgresql/18/lib/vector.so /usr/lib/postgresql/18/lib/
+COPY --from=builder /usr/lib/postgresql/18/lib/age.so /usr/lib/postgresql/18/lib/
+COPY --from=builder /usr/lib/postgresql/18/lib/pg_cron.so /usr/lib/postgresql/18/lib/
+COPY --from=builder /usr/lib/postgresql/18/lib/pgaudit.so /usr/lib/postgresql/18/lib/
+
+COPY --from=builder /usr/share/postgresql/18/extension/vector* /usr/share/postgresql/18/extension/
+COPY --from=builder /usr/share/postgresql/18/extension/age* /usr/share/postgresql/18/extension/
+COPY --from=builder /usr/share/postgresql/18/extension/pg_cron* /usr/share/postgresql/18/extension/
+COPY --from=builder /usr/share/postgresql/18/extension/pgaudit* /usr/share/postgresql/18/extension/
